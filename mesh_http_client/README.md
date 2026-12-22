@@ -4,13 +4,13 @@ Every node acts as an http client.
 All nodes have the same IP address.   
 Messages from leaf nodes are forwarded through the root node.   
 ```
-                                   ESP32
+                                ESP32(root)
 +-----------+                  +-----------+
-|           |<--HTTP packets-->|HTTP client|
-|           |                  |   root    |                      ESP32
-|HTTP server|                  |           |                  +-----------+
-|           |                  |           |                  |HTTP client|
-|           |<--HTTP packets-->|<=========>|<--HTTP packets-->|   leaf    |
+|           |<--HTTP packets-->|HTTP Client|
+|           |                  |           |
+|HTTP Server|                  |           |                   ESP32(leaf)
+|           |                  |           |                  +-----------+
+|           |<--HTTP packets-->|<=========>|<--HTTP packets-->|HTTP Client|
 +-----------+                  +-----------+                  +-----------+
 ```
 
