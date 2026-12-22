@@ -174,9 +174,11 @@ May 27 08:46:02 192.168.10.113 a4: cf:12:05:c6:34>I (20962) MAIN: TCP write, siz
 
 # API
 ```
-    // Start remote logging
-    esp_wifi_get_mac(ESP_IF_WIFI_STA, sta_mac);
-    char mac[20];
-    snprintf(mac, sizeof(mac), MACSTR, MAC2STR(sta_mac));
-    remote_logging_init(mac, 1);
+// Start remote logging
+uint8_t sta_mac[6] = {0};
+esp_wifi_get_mac(WIFI_IF_STA, sta_mac);
+char mac[20];
+snprintf(mac, sizeof(mac), MACSTR, MAC2STR(sta_mac));
+printf("mac=[%s]\n", mac);
+remote_logging_init(mac, 1);
 ```
