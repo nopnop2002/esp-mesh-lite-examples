@@ -378,7 +378,7 @@ int gatt_svr_init(void)
 
 void nimble_spp_task(void * pvParameters)
 {
-	ESP_LOGI(pcTaskGetName(0), "Start");
+	ESP_LOGI(pcTaskGetName(NULL), "Start");
 	esp_err_t ret = nimble_port_init();
 	if (ret != ESP_OK) {
 		ESP_LOGE(pcTaskGetName(NULL), "Failed to init nimble %d \n", ret);
