@@ -2,7 +2,7 @@
 esp-mesh-lite comes with [this](https://github.com/espressif/esp-mesh-lite/tree/master/examples/mesh_local_control) TCP client example.   
 TCP packets from leaf go through root.   
 ```
-   Linux                        ESP32
+Linux/Windows                   ESP32
 +-----------+                +----------+
 |           |<--TCP Packets--|TCP client|
 |           |                |   root   |                   ESP32
