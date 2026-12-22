@@ -3,13 +3,13 @@ Redirect the ESP_LOGx() output from all nodes to a single server.
 The output from ESP_LOGx() is transmitted via UDP packets.   
 Messages from leaf nodes are forwarded through the root node.   
 ```
-   python3                        ESP32
+                                ESP32(root)
 +-----------+                 +------------+
 |           |<--UDP packets---| ESP_LOGx() |
-|           |                 |    root    |                     ESP32
-|UDP Listner|                 |            |                 +------------+
-|           |                 |            |                 | ESP_LOGx() |
-|           |<--UDP packets---|<===========|<--UDP packets---|    leaf    |
+|           |                 |            |
+|UDP Listner|                 |            |                   ESP32(leaf)
+|           |                 |            |                 +------------+
+|           |<--UDP packets---|<===========|<--UDP packets---| ESP_LOGx() |
 +-----------+                 +------------+                 +------------+
 ```
 
