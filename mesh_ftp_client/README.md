@@ -1,16 +1,14 @@
 # mesh_ftp_client
 FTP client for esp-mesh-lite.   
-Root node acts as an ftp client.   
-Messages from leaf nodes travel through inter-node communication to reach the root node where they are merged.   
+Only the root node can act as an ftp client.   
+Leaf nodes communicate with the root node via internal communication.   
 ```
-                              ESP32(root)
-+----------+                 +----------+
-|          |<--FTP packets---|FTP Client|
-|          |                 |          |
-|FTP Server|                 |          |                  ESP32(leaf)
-|          |                 |          |                 +----------+
-|          |<--FTP packets---|<========>|<--FTP packets---|FTP Client|
-+----------+                 +----------+                 +----------+
+                          ESP32(root)                ESP32(leaf)
++----------+             +----------+               +----------+
+|          |             |          |               |          |
+|FTP Server|<--FTP Put---|FTP Client|<--(Internal)--|          |
+|          |             |          |               |          |
++----------+             +----------+               +----------+
 ```
 
 # Software requirements
