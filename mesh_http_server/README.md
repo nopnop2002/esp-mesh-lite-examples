@@ -4,11 +4,11 @@ Only the root node can act as a server.
 Leaf nodes communicate with the root node via internal communication.   
 ```
                            ESP32(root)                 ESP32(leaf)
-+----------+              +-----------+               +----------+
-|          |---request--->|           |               |          |
-| Browser  |              |HTTP Server|<--(Internal)--|          |
-|          |<--response---|           |               |          |
-+----------+              +---------- +               +----------+
++----------+              +-----------+               +-----------+
+|          |---request--->|           |               |           |
+| Browser  |              |HTTP Server|<--(Internal)--|           |
+|          |<--response---|           |               |           |
++----------+              +-----------+               +-----------+
 ```
 
 # Software requirements
