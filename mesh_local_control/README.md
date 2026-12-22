@@ -23,6 +23,12 @@ ESP-IDF V4.4 release branch reached EOL in July 2024.
 - 1 x router that supports 2.4G
 - 1 x host computer connected to the network and capable of running Python3
 
+# Start tcp server on Linux/Windows host
+```
+$ python3 tcp-server-threading.py
+port=8070
+```
+
 # Installation
 ```
 git clone https://github.com/espressif/esp-mesh-lite
@@ -31,8 +37,7 @@ idf.py menuconfig
 idf.py flash
 ```
 
-
-# How to use
+# Log output on the host
 This is a log of communication with two ESP32s.   
 It shows their respective MAC addresses and MESH layers.   
 ```
