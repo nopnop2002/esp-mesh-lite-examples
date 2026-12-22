@@ -48,12 +48,12 @@ Set the information of your NTP server.
 ```
 I (681270) MAIN: System information, channel: 11, layer: 1, self mac: a4:cf:12:05:c6:34, parent bssid: f8:b7:97:36:de:52, parent rssi: -57, free heap: 179956
 I (681275) MAIN: Child mac: 3c:71:bf:9d:bd:00
-I (686209) MAIN: The current date/time is: Mon Mar 24 09:27:53 2025
+The current date/time is: Mon Mar 24 09:27:53 2025
 ```
 
 
 # Leaf node logging
 ```
 I (651278) MAIN: System information, channel: 11, layer: 2, self mac: 3c:71:bf:9d:bd:00, parent bssid: a4:cf:12:05:c6:35, parent rssi: -42, free heap: 181872
-I (658152) MAIN: The current date/time is: Mon Mar 24 09:29:04 2025
+The current date/time is: Mon Mar 24 09:29:04 2025
 ```
