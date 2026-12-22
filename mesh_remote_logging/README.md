@@ -36,6 +36,7 @@ The IP address of a UDP server must be a unicast address.
 <img width="659" height="486" alt="config-app" src="https://github.com/user-attachments/assets/5e179caf-e307-4811-84ca-a48b268ade15" />
 
 # View Logging using python
+This includes logs from `ESP_LOGx()` executed on three nodes.   
 ```
 $ python3 udp-server.py
 args.port=8090
