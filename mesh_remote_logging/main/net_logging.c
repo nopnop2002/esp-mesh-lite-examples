@@ -5,7 +5,6 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "freertos/event_groups.h"
 #include "freertos/message_buffer.h"
 #include "lwip/sockets.h"
 
@@ -83,7 +82,7 @@ void udp_client(void *pvParameters) {
 	//addr.sin_addr.s_addr = inet_addr("255.255.255.255"); /* send message to 255.255.255.255 */
 	addr.sin_addr.s_addr = inet_addr(param.ipv4);
 
-	/* create the socket */
+	// Create the socket
 	int fd;
 	int ret;
 	fd = lwip_socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP ); // Create a UDP socket.
@@ -92,35 +91,38 @@ void udp_client(void *pvParameters) {
 		vTaskDelete(NULL);
 	}
 
-	char *buffer = malloc(xItemSize);
-	if (buffer == NULL) {
-		printf("buffer malloc fail\n");
-		vTaskDelete(NULL);
-	}
-	char *_buffer = malloc(xItemSize+20);
-	if (_buffer == NULL) {
-		printf("_buffer malloc fail\n");
+	// Allocate a receive buffer
+	char *rx_buffer = malloc(xItemSize);
+	if (rx_buffer == NULL) {
+		printf("rx_buffer malloc fail\n");
 		vTaskDelete(NULL);
 	}
 
-	// Send ready to receive notify
+	// Allocate a transmit buffer
+	char *tx_buffer = malloc(xItemSize+20);
+	if (tx_buffer == NULL) {
+		printf("tx_buffer malloc fail\n");
+		vTaskDelete(NULL);
+	}
+
+	// Notify that preparations are complete
 	xTaskNotifyGive(param.taskHandle);
 
 	while(1) {
-		size_t received = xMessageBufferReceive(xMessageBufferUDP, buffer, xItemSize, portMAX_DELAY);
-		//printf("xMessageBufferReceive received=%d\n", received);
-		if (received > 0) {
-			//printf("xMessageBufferReceive buffer=[%.*s]\n",received, buffer);
-			//_dump("buffer", buffer, received);
-			size_t _received = received + strlen(param.mac) + 1;
-			//printf("xMessageBufferReceive _received=%d",_received);
-			strcpy(_buffer, param.mac);
-			strcat(_buffer, ">");
-			strcat(_buffer, buffer);
-			//_dump("_buffer", _buffer, _received);
+		size_t rx_len = xMessageBufferReceive(xMessageBufferUDP, rx_buffer, xItemSize, portMAX_DELAY);
+		//printf("xMessageBufferReceive rx_len=%d\n", rx_len);
+		if (rx_len > 0) {
+			//printf("xMessageBufferReceive rx_buffer=[%.*s]\n",rx_len, rx_buffer);
+			//_dump("rx_buffer", rx_buffer, rx_len);
+			size_t tx_len = rx_len + strlen(param.mac) + 1;
+			//printf("xMessageBufferReceive tx_len=%d",tx_len);
+			strcpy(tx_buffer, param.mac);
+			strcat(tx_buffer, ">");
+			strcat(tx_buffer, rx_buffer);
+			//_dump("tx_buffer", tx_buffer, tx_len);
 
-			ret = lwip_sendto(fd, _buffer, _received, 0, (struct sockaddr *)&addr, sizeof(addr));
-			if (ret !=  _received) {
+			ret = lwip_sendto(fd, tx_buffer, tx_len, 0, (struct sockaddr *)&addr, sizeof(addr));
+			if (ret !=	tx_len) {
 				printf("lwip_sendto fail\n");
 				break;
 			}
@@ -130,45 +132,10 @@ void udp_client(void *pvParameters) {
 		}
 	} // end while
 
-/*
-buffer included escape code
-[buffer]
-1b 5b 30 3b 33 32 6d 49 20 28
-36 31 32 33 29 20 4d 41 49 4e
-3a 20 63 68 69 70 20 6d 6f 64
-65 6c 20 69 73 20 31 2c 20 1b
-5b 30 6d a
-
-ESC [ 0 ; 3 2 m I SP (
-6 1 2 3 ) SP M A I N
-: SP c h i p SO m o d
-e l SP i s SP 1 , SP ESC
-[ 0 m LF
-
-I (6123) MAIN: chip model is 1,
-
-Start coloring:
-ESC [ 0 ; 3 2 m
-ESC [ ColorCode m
-Finished coloring:
-ESC [ 0 m
-
-buffer NOT included escape code
-[buffer]
-3c 62 61 2d 61 64 64 3e 69 64
-78 3a 31 20 28 69 66 78 3a 30
-2c 20 66 38 3a 62 37 3a 39 37
-3a 33 36 3a 64 65 3a 35 32 29
-2c 20 74 69 64 3a 30 2c 20 73
-73 6e 3a 34 2c 20 77 69 6e 53
-69 7a 65 3a 36 34
-*/
-
 	// Close socket
 	ret = lwip_close(fd);
 	LWIP_ASSERT("ret == 0", ret == 0);
 	vTaskDelete( NULL );
-
 }
 
 esp_err_t remote_logging_init(char * mac, bool enableStdout)
@@ -179,8 +146,8 @@ esp_err_t remote_logging_init(char * mac, bool enableStdout)
 
 	// Start UDP client task
 	PARAMETER_t param;
-	param.port = CONFIG_LOGGING_SERVER_PORT;
-	strcpy(param.ipv4, CONFIG_LOGGING_SERVER_IP);
+	param.port = CONFIG_UDP_SERVER_PORT;
+	strcpy(param.ipv4, CONFIG_UDP_SERVER_IP);
 	strcpy(param.mac, mac);
 	param.taskHandle = xTaskGetCurrentTaskHandle();
 	xTaskCreate(udp_client, "UDP", 1024*4, (void *)&param, 2, NULL);
@@ -199,4 +166,3 @@ esp_err_t remote_logging_init(char * mac, bool enableStdout)
 	esp_log_set_vprintf(logging_vprintf);
 	return ESP_OK;
 }
-

@@ -1,9 +1,17 @@
 # mesh_remote_logging
-ESP-MESH-LITE logging is displayed on STDOUT of each node.   
-When troubleshooting, you need to collect logging from all nodes.   
-This project displays logging from all nodes in one place.   
-This project is based on [this](https://github.com/espressif/esp-mesh-lite/tree/master/examples/mesh_local_control) official example.   
-This project acts as a TCP client, just like the official example.   
+Redirect the ESP_LOGx() output from all nodes to a single server.   
+The output from ESP_LOGx() is transmitted via UDP packets.   
+Messages from leaf nodes are forwarded through the root node.   
+```
+                                  ESP32
++-----------+                 +------------+
+|           |<--UDP packets---| ESP_LOGx() |
+|           |                 |    root    |                     ESP32
+|UDP Listner|                 |            |                 +------------+
+|           |                 |            |                 | ESP_LOGx() |
+|           |<--UDP packets---|<===========|<--UDP packets---|    leaf    |
++-----------+                 +------------+                 +------------+
+```
 
 # Software requirements
 ESP-IDF V5.0 or later.   
@@ -23,74 +31,46 @@ idf.py flash
 ```
 
 # Configuration
-![Image](https://github.com/user-attachments/assets/e2f8a337-0da2-4d04-bc13-edcee66e7d72)
-![Image](https://github.com/user-attachments/assets/d86143b1-ddb8-40fb-aae5-63b129a068c8)
-
-# Start TCP Server
-```
-$ python3 tcp-server-threading.py
-port=8070
-Connected from ('192.168.10.115', 56558)
-on_new_client
-Connected from ('192.168.10.115', 54088)
-on_new_client
-msg={"src_addr": "3c:71:bf:9d:bd:00","data": "Hello TCP Server!","level": 1,"count": 143}
-msg={"src_addr": "a4:cf:12:05:c6:34","data": "Hello TCP Server!","level": 2,"count": 202}
-msg={"src_addr": "3c:71:bf:9d:bd:00","data": "Hello TCP Server!","level": 1,"count": 144}
-msg={"src_addr": "a4:cf:12:05:c6:34","data": "Hello TCP Server!","level": 2,"count": 203}
-```
+The IP address of a UDP server must be a unicast address.   
+<img width="659" height="486" alt="config-top" src="https://github.com/user-attachments/assets/5b720601-2af7-47e5-b16f-73a84af09140" />
+<img width="659" height="486" alt="config-app" src="https://github.com/user-attachments/assets/5e179caf-e307-4811-84ca-a48b268ade15" />
 
 # View Logging using python
 ```
-$ python ./udp-server.py
+$ python3 udp-server.py
 args.port=8090
-+==========================+
-| ESP32 UDP Logging Server |
-+==========================+
++====================+
+| UDP Logging Server |
++====================+
 
-a4:cf:12:05:c6:34>I (4517) MAIN: TCP client write task is running
-a4:cf:12:05:c6:34>I (5021) MAIN: Create a tcp client, ip: 192.168.10.46, port: 8070
-a4:cf:12:05:c6:34>I (8030) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (8234) wifi:a4:cf:12:05:c6:34>new:<1,1>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0a4:cf:12:05:c6:34>
-a4:cf:12:05:c6:34>I (8236) wifi:a4:cf:12:05:c6:34>station: c8:c9:a3:cf:10:c4 join, AID=1, bgn, 40Ua4:cf:12:05:c6:34>
-a4:cf:12:05:c6:34>I (8259) bridge_wifi: STA Connecting to the AP again...
-a4:cf:12:05:c6:34>I (8296) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.5.2
-c8:c9:a3:cf:10:c4>I (4444) MAIN: TCP client write task is running
-c8:c9:a3:cf:10:c4>I (4949) MAIN: Create a tcp client, ip: 192.168.10.46, port: 8070
-a4:cf:12:05:c6:34>I (11032) MAIN: TCP write, size=83 ret=83
-c8:c9:a3:cf:10:c4>I (7960) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (14036) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (15179) wifi:a4:cf:12:05:c6:34>new:<1,1>, old:<1,1>, ap:<1,1>, sta:<1,0>, prof:1, snd_ch_cfg:0x0a4:cf:12:05:c6:34>
-a4:cf:12:05:c6:34>I (15181) wifi:a4:cf:12:05:c6:34>station: 3c:71:bf:9d:bd:00 join, AID=2, bgn, 40Ua4:cf:12:05:c6:34>
-a4:cf:12:05:c6:34>I (15204) bridge_wifi: STA Connecting to the AP again...
-a4:cf:12:05:c6:34>I (15233) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.5.3
-c8:c9:a3:cf:10:c4>I (10963) MAIN: TCP write, size=83 ret=83
-c8:c9:a3:cf:10:c4>W (11174) wifi:c8:c9:a3:cf:10:c4>Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2c8:c9:a3:cf:10:c4>
-c8:c9:a3:cf:10:c4>I (11185) [vendor_ie]: set router_config [aterm-d5a4ee-g]
-3c:71:bf:9d:bd:00>I (4337) MAIN: TCP client write task is running
-3c:71:bf:9d:bd:00>I (4841) MAIN: Create a tcp client, ip: 192.168.10.46, port: 8070
-a4:cf:12:05:c6:34>I (17039) MAIN: TCP write, size=83 ret=83
-c8:c9:a3:cf:10:c4>I (13966) MAIN: TCP write, size=83 ret=83
-3c:71:bf:9d:bd:00>I (7851) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (20042) MAIN: TCP write, size=83 ret=83
-c8:c9:a3:cf:10:c4>I (16969) MAIN: TCP write, size=83 ret=83
-3c:71:bf:9d:bd:00>I (10853) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (23045) MAIN: TCP write, size=83 ret=83
-3c:71:bf:9d:bd:00>W (11163) wifi:3c:71:bf:9d:bd:00>Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA23c:71:bf:9d:bd:00>
-3c:71:bf:9d:bd:00>I (11182) [vendor_ie]: set router_config [aterm-d5a4ee-g]
-c8:c9:a3:cf:10:c4>I (19970) MAIN: TCP write, size=83 ret=83
-3c:71:bf:9d:bd:00>I (13856) MAIN: TCP write, size=83 ret=83
-a4:cf:12:05:c6:34>I (26048) MAIN: TCP write, size=83 ret=83
+c8:c9:a3:cf:10:c4>I (2901247) MAIN: System information, channel: 6, layer: 1, self mac: c8:c9:a3:cf:10:c4, parent bssid: fe:b7:97:36:de:52, parent rssi: -44, free heap: 170716
+c8:c9:a3:cf:10:c4>I (2901247) MAIN: All node number: 3
+c8:c9:a3:cf:10:c4>I (2901247) MAIN: Child mac: 3c:71:bf:9d:bd:00
+c8:c9:a3:cf:10:c4>I (2901257) MAIN: Child mac: 08:d1:f9:29:7a:44
+3c:71:bf:9d:bd:00>I (2861237) MAIN: System information, channel: 6, layer: 2, self mac: 3c:71:bf:9d:bd:00, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -28, free heap: 176580
+08:d1:f9:29:7a:44>I (1761228) MAIN: System information, channel: 6, layer: 2, self mac: 08:d1:f9:29:7a:44, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -34, free heap: 176728
+c8:c9:a3:cf:10:c4>I (2911247) MAIN: System information, channel: 6, layer: 1, self mac: c8:c9:a3:cf:10:c4, parent bssid: fe:b7:97:36:de:52, parent rssi: -45, free heap: 171088
+c8:c9:a3:cf:10:c4>I (2911247) MAIN: All node number: 3
+c8:c9:a3:cf:10:c4>I (2911247) MAIN: Child mac: 3c:71:bf:9d:bd:00
+c8:c9:a3:cf:10:c4>I (2911257) MAIN: Child mac: 08:d1:f9:29:7a:44
+3c:71:bf:9d:bd:00>I (2871237) MAIN: System information, channel: 6, layer: 2, self mac: 3c:71:bf:9d:bd:00, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -28, free heap: 176580
+08:d1:f9:29:7a:44>I (1771228) MAIN: System information, channel: 6, layer: 2, self mac: 08:d1:f9:29:7a:44, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -36, free heap: 176728
+c8:c9:a3:cf:10:c4>I (2921247) MAIN: System information, channel: 6, layer: 1, self mac: c8:c9:a3:cf:10:c4, parent bssid: fe:b7:97:36:de:52, parent rssi: -43, free heap: 171088
+c8:c9:a3:cf:10:c4>I (2921247) MAIN: All node number: 3
+c8:c9:a3:cf:10:c4>I (2921247) MAIN: Child mac: 3c:71:bf:9d:bd:00
+c8:c9:a3:cf:10:c4>I (2921257) MAIN: Child mac: 08:d1:f9:29:7a:44
+3c:71:bf:9d:bd:00>I (2881237) MAIN: System information, channel: 6, layer: 2, self mac: 3c:71:bf:9d:bd:00, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -26, free heap: 176580
+08:d1:f9:29:7a:44>I (1781228) MAIN: System information, channel: 6, layer: 2, self mac: 08:d1:f9:29:7a:44, parent bssid: c8:c9:a3:cf:10:c5, parent rssi: -34, free heap: 176728
 ```
 
 # View Logging using Windows Application
 We can also use [this](https://apps.microsoft.com/detail/9p4nn1x0mmzr?hl=ja-JP&gl=JP) as Logging Viewer.   
-![Image](https://github.com/user-attachments/assets/f824e93e-33d6-49d2-9e8e-f07a33e37ebc)
+<img width="1057" height="626" alt="UDP_Broadcast_Receiver" src="https://github.com/user-attachments/assets/2e855249-17f0-4fe6-8cee-99d33c0ba33d" />
 
 # Using linux rsyslogd as logger   
 We can forward logging to rsyslogd on Linux machine.   
 Configure with port number = 514.   
-![Image](https://github.com/user-attachments/assets/54726250-0ba1-4277-b40c-5fbae9ae592b)
+<img width="659" height="486" alt="config-rsyslogd" src="https://github.com/user-attachments/assets/8994200f-be12-49c2-9ed7-467a3ce1a342" />
 
 The rsyslog server on linux can receive logs from outside.   
 Execute the following command on the Linux machine that will receive the logging data.   
