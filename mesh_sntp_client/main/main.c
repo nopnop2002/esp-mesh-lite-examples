@@ -215,7 +215,7 @@ void app_main()
 		now = now + (CONFIG_LOCAL_TIMEZONE*60*60);
 		localtime_r(&now, &timeinfo);
 		strftime(strftime_buf, sizeof(strftime_buf), "%c", &timeinfo);
-		ESP_LOGI(TAG, "The current date/time is: %s", strftime_buf);
-		vTaskDelay(10000);
+		printf("The current date/time is: %s\n", strftime_buf);
+		vTaskDelay(1000);
 	}
 }
