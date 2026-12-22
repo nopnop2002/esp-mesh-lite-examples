@@ -5,13 +5,13 @@ All nodes have the same IP address.
 Every node has a different local port.   
 Messages from leaf nodes are forwarded through the root node.   
 ```
-                                  ESP32
+                                ESP32(root)
 +-----------+                  +-----------+
-|           |<--MQTT packets-->|MQTT client|
-|           |                  |   root    |                     ESP32
-|MQTT broker|                  |           |                  +-----------+
-|           |                  |           |                  |MQTT client|
-|           |<--MQTT packets-->|<=========>|<--MQTT packets-->|   leaf    |
+|           |<--MQTT packets-->|MQTT Client|
+|           |                  |           |
+|MQTT Broker|                  |           |                   ESP32(leaf)
+|           |                  |           |                  +-----------+
+|           |<--MQTT packets-->|<=========>|<--MQTT packets-->|MQTT Client|
 +-----------+                  +-----------+                  +-----------+
 ```
 
