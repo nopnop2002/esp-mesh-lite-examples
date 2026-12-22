@@ -2,14 +2,14 @@
 esp-mesh-lite comes with [this](https://github.com/espressif/esp-mesh-lite/tree/master/examples/mesh_local_control) TCP client example.   
 TCP packets from leaf go through root.   
 ```
-Linux/Windows                   ESP32
-+-----------+                +----------+
-|           |<--TCP Packets--|TCP client|
-|           |                |   root   |                   ESP32
-| TCP server|                |          |                +----------+
-|           |                |          |                |TCP client|
-|           |<--TCP Packets--|<=========|<--TCP Packets--|   leaf   |
-+-----------+                +----------+                +----------+
+Linux/Windows                     ESP32
++------------+                +------------+
+|            |<--TCP Packets--| TCP client |
+|            |                |    root    |                     ESP32
+| TCP server |                |            |                +------------+
+|            |                |            |                | TCP client |
+|            |<--TCP Packets--|<===========|<--TCP Packets--|    lea f   |
++------------+                +------------+                +------------+
 ```
 This is a TCP server script that can communicate with multiple ESP32s.   
 You can try esp-mesh-lite now.   
@@ -33,6 +33,11 @@ port=8070
 ```
 git clone https://github.com/espressif/esp-mesh-lite
 cd esp-mesh-lite/examples/mesh_local_control
+vi sdkconfig.defaults
+
+# Add this to the very bottom.
+CONFIG_BRIDGE_ETHERNET_NETIF_ENABLE=n
+
 idf.py menuconfig
 idf.py flash
 ```
