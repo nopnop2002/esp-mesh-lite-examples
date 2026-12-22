@@ -32,6 +32,7 @@ Mesh Solution Comparison is [here](https://docs.espressif.com/projects/esp-techp
 # Software requirements
 ESP-IDF V5.0 or later.   
 ESP-IDF V4.4 release branch reached EOL in July 2024.   
+__ESP-MESH-LITE does not support ESP-IDF V6.__   
 
 # mesh_mqtt_client
 MQTT client using esp-mesh-lite.   
