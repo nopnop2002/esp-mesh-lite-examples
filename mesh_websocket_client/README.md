@@ -4,13 +4,13 @@ Every node acts as an web socket client.
 All nodes have the same IP address.   
 Messages from leaf nodes are forwarded through the root node.   
 ```
-                                       ESP32
+                                     ESP32(root)
 +-------------+                    +-------------+
-|             |<--SOCKET packets-->|SOCKET client|
-|             |                    |     root    |                        ESP32
-|SOCKET server|                    |             |                    +-------------+
-|             |                    |             |                    |SOCKET client|
-|             |<--SOCKET packets-->|<===========>|<--SOCKET packets-->|     leaf    |
+|             |<--SOCKET packets-->|SOCKET Client|
+|             |                    |             |
+|SOCKET Server|                    |             |                      ESP32(leaf)
+|             |                    |             |                    +-------------+
+|             |<--SOCKET packets-->|<===========>|<--SOCKET packets-->|SOCKET Client|
 +-------------+                    +-------------+                    +-------------+
 ```
 
