@@ -7,7 +7,7 @@ Messages from leaf nodes travel through inter-node communication to reach the ro
 +----------+                 +----------+
 |          |<--FTP packets---|FTP Client|
 |          |                 |          |
-|FTP Server|                 |          |                 ESP32(leaf)
+|FTP Server|                 |          |                  ESP32(leaf)
 |          |                 |          |                 +----------+
 |          |<--FTP packets---|<========>|<--FTP packets---|FTP Client|
 +----------+                 +----------+                 +----------+
