@@ -70,7 +70,7 @@ We can also use [this](https://apps.microsoft.com/detail/9p4nn1x0mmzr?hl=ja-JP&g
 # Using linux rsyslogd as logger   
 We can forward logging to rsyslogd on Linux machine.   
 Configure with port number = 514.   
-<img width="659" height="486" alt="config-rsyslogd" src="https://github.com/user-attachments/assets/8994200f-be12-49c2-9ed7-467a3ce1a342" />
+<img width="659" height="486" alt="config-rsyslogd" src="https://github.com/user-attachments/assets/34c3be6c-9058-4880-8da4-13942fe01561" />
 
 The rsyslog server on linux can receive logs from outside.   
 Execute the following command on the Linux machine that will receive the logging data.   
