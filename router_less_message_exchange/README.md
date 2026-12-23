@@ -41,10 +41,28 @@ If you enable AES encryption, __it must be enabled on all nodes.__
 ![Image](https://github.com/user-attachments/assets/87e9cd01-8319-4fc6-9a50-d703e0d41a16)
 
 
-# JSON FORMAT   
+# Send data in JSON format   
 To send data to other nodes, use the following function:   
 ```esp_mesh_lite_send_msg(ESP_MESH_LITE_JSON_MSG, &config)```   
-The function pointer for sending a message is one of the following:   
+
+Specify these in `config.json_msg`.   
+```
+ * @param[in] send_msg        The message to be sent.
+ * @param[in] expect_msg      The type of message expected to be received.
+ *                            If the corresponding message type is received, stop retransmission.
+ * @param[in] max_retry       The maximum number of retransmissions.
+ * @param[in] retry_interval  The interval (in milliseconds) between retransmissions.
+ *                            The value must be a multiple of 100 and at least 100 ms.
+ * @param[in] req_payload     The message payload. This parameter will not be freed in this API.
+ * @param[in] resend          The function pointer for sending the message.
+ *                            Possible functions include:
+ *                            - esp_mesh_lite_send_broadcast_msg_to_child()
+ *                            - esp_mesh_lite_send_broadcast_msg_to_parent()
+ *                            - esp_mesh_lite_send_msg_to_root()
+ *                            - esp_mesh_lite_send_msg_to_parent()
+```
+
+Function pointer to the send message function. is one of the following:   
 - esp_mesh_lite_send_broadcast_msg_to_child()   
 	All child nodes receive the message.   
 	However, the grandchild nodes do not receive the message.   
@@ -113,10 +131,27 @@ static const esp_mesh_lite_msg_action_t json_msgs_action[] = {
 ```
 
 
-# RAW FORMAT   
+# Send data in RAW format   
 To send data to other nodes, use the following function:   
 ```esp_mesh_lite_send_msg(ESP_MESH_LITE_RAW_MSG, &config)```   
-The function pointer for sending a message is one of the following:   
+
+Specify these in `config.row_msg`.   
+```
+ * @param[in] msg_id            ID of the message to be sent.
+ * @param[in] expect_resp_msg_id ID of the expected response message.
+ * @param[in] max_retry         Maximum number of retransmissions.
+ * @param[in] retry_interval    Interval between each retransmission (in milliseconds).
+ *                              The value must be a multiple of 100 and at least 100 ms.
+ * @param[in] data              Pointer to the data to be sent.
+ * @param[in] size              Size of the data to be sent.
+ * @param[in] raw_resend        Function pointer to the send message function.
+ *                              - esp_mesh_lite_send_broadcast_raw_msg_to_child()
+ *                              - esp_mesh_lite_send_broadcast_raw_msg_to_parent()
+ *                              - esp_mesh_lite_send_raw_msg_to_root()
+ *                              - esp_mesh_lite_send_raw_msg_to_parent()
+```
+
+Function pointer to the send message function is one of the following:   
 - esp_mesh_lite_send_broadcast_raw_msg_to_child()   
 - esp_mesh_lite_send_broadcast_raw_msg_to_parent()   
 - esp_mesh_lite_send_raw_msg_to_root()   
