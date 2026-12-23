@@ -143,7 +143,7 @@ Root node                                              Child node
 
 A grandchild node communicates only with its parent node.   
 ```
-Root node                                              Child node
+Root node                                              Child node                                               Grandchild node
 +--------------------------+                           +----------------------------+                           +----------------------------+
 |                          |                           |json_to_parent_handler()    |<--(json_id_to_parent)-----|esp_mesh_lite_send_msg()    |
 |                          |                           |                            |--(json_id_to_parent_ack)->|json_to_parent_ack_handler()|
