@@ -115,6 +115,7 @@ Root node                                            Child node
 ```
 
 A message of type "json_id_to_sibling" indicates that it will be notified to `json_to_sibling_handler()` within the sibling node.   
+Sibling nodes are nodes that are at the same mesh level.   
 When `json_to_sibling_handler()` receives data, there is no response.   
 ```
 Root node                                            Child node
