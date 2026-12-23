@@ -56,7 +56,7 @@ Specify these in `config.json_msg`.
  *                            - esp_mesh_lite_send_msg_to_parent()
 ```
 
-Function pointer to the send message function. is one of the following:   
+Function pointer for sending the message is one of the following:   
 - esp_mesh_lite_send_broadcast_msg_to_child()   
 	All child nodes receive the message.   
 	However, the grandchild nodes do not receive the message.   
