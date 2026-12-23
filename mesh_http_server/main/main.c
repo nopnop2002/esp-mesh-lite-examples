@@ -11,7 +11,8 @@
 #include <stdio.h>
 #include <inttypes.h>
 #include <string.h>
-#include "esp_log.h"
+#include <sys/socket.h> // ip_struct/inet_ntoa
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/event_groups.h"
@@ -22,15 +23,15 @@
 #include "nvs_flash.h"
 #include "esp_spiffs.h"
 #include "mdns.h"
-#include <sys/socket.h> // ip_struct/inet_ntoa
 #include "rom/ets_sys.h" // ets_get_cpu_frequency()
 #include "esp_chip_info.h" // esp_chip_info_t
 #include "esp_flash.h" // esp_flash_get_size
 
 #include "driver/gpio.h" // gpio_dump_io_configuration
+#include "driver/i2c_master.h" // I2C_NUM_MAX
 #include "driver/spi_master.h" // SPI_HOST_MAX
-#include "driver/i2c.h" // I2C_NUM_MAX
 #include "driver/uart.h" // UART_NUM_MAX
+#include "esp_log.h"
 
 #include "esp_mac.h"
 #include "esp_bridge.h"
