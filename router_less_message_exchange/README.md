@@ -92,10 +92,11 @@ This project defines the following receive callbacks:
 A message of type "json_id_broadcast" indicates that it will be notified to json_broadcast_handler().   
 When json_broadcast_handler() receives data, there is no response.   
 ```
-+----------+                         +----------+
-|   root   |---(json_id_broadcast)-->|   leaf   |
-|          |                         |          |
-+----------+                         +----------+
+root node                                            leaf node
++--------------------------+                         +--------------------------+
+|esp_mesh_lite_send_msg()  |---(json_id_broadcast)-->|json_broadcast_handler()  |
+|                          |                         |                          |
++--------------------------+                         +--------------------------+
 ```
 
 
@@ -103,10 +104,11 @@ A message of type "json_id_to_root" indicates that it will be notified to json_t
 When json_to_root_handler() receives data, it responds with "json_id_to_root_ack".   
 A message of type "json_id_to_root_ack" indicates that it will be notified to json_to_root_ack_handler().
 ```
-+----------+                         +----------+
-|   root   |<---(json_id_to_root)----|   leaf   |
-|          |--(json_id_to_root_ack)->|          |
-+----------+                         +----------+
+root node                                            leaf node
++--------------------------+                         +--------------------------+
+|json_to_root_handler()    |<---(json_id_to_root)----|esp_mesh_lite_send_msg()  |
+|                          |--(json_id_to_root_ack)->|json_to_root_ack_handler()|
++--------------------------+                         +--------------------------+
 ```
 
 
