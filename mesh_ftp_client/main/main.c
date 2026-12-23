@@ -341,9 +341,6 @@ void app_main()
 	ESP_LOGI(TAG, "esp_mesh_lite_start");
 	esp_mesh_lite_start();
 
-	/**
-	 * @breif Create handler
-	 */
 	ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &ip_event_sta_got_ip_handler, NULL, NULL));
 
 	ESP_LOGI(TAG, "Wait for wifi connection");

@@ -149,12 +149,8 @@ void app_main()
 	ESP_LOGI(TAG, "esp_mesh_lite_start");
 	esp_mesh_lite_start();
 
-	/**
-	 * @breif Create handler
-	 */
 	ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &ip_event_sta_got_ip_handler, NULL, NULL));
 
-	TimerHandle_t timer = xTimerCreate("print_system_info", 10000 / portTICK_PERIOD_MS,
-									   true, NULL, print_system_info_timercb);
+	TimerHandle_t timer = xTimerCreate("print_system_info", 10000 / portTICK_PERIOD_MS, true, NULL, print_system_info_timercb);
 	xTimerStart(timer, 0);
 }
