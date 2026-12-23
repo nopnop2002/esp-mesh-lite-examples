@@ -55,11 +55,11 @@ I (1443513) FTP-CLIENT: ftpClientPut /root/mesh-lite.txt ---> mesh-lite.txt
 mesh-lite.txt contains information about the root node and leaf node.   
 ```
 $ cat mesh-lite.txt
-System information, channel: 1, layer: 1, self mac: a4:cf:12:05:c6:35, parent bssid: f8:b7:97:36:de:52, parent rssi: -53, free heap: 183012
-System information, channel: 1, layer: 1, self mac: a4:cf:12:05:c6:35, parent bssid: f8:b7:97:36:de:52, parent rssi: -60, free heap: 173908
-System information, channel: 1, layer: 2, self mac: c8:c9:a3:cf:10:c5, parent bssid: a4:cf:12:05:c6:35, parent rssi: -38, free heap: 182640
-System information, channel: 1, layer: 1, self mac: a4:cf:12:05:c6:35, parent bssid: f8:b7:97:36:de:52, parent rssi: -60, free heap: 173568
-System information, channel: 1, layer: 2, self mac: 3c:71:bf:9d:bd:01, parent bssid: a4:cf:12:05:c6:35, parent rssi: -47, free heap: 182260
-System information, channel: 1, layer: 2, self mac: c8:c9:a3:cf:10:c5, parent bssid: a4:cf:12:05:c6:35, parent rssi: -33, free heap: 182620
+System information, channel: 6, layer: 1, self mac: 3c:71:bf:9d:bd:01, parent bssid: fe:b7:97:36:de:52, parent rssi: -44, free heap: 166460
+System information, channel: 6, layer: 2, self mac: c8:c9:a3:cf:10:c5, parent bssid: 3c:71:bf:9d:bd:01, parent rssi: -27, free heap: 171084
+System information, channel: 6, layer: 2, self mac: 08:d1:f9:29:7a:45, parent bssid: 3c:71:bf:9d:bd:01, parent rssi: -19, free heap: 178892
+System information, channel: 6, layer: 1, self mac: 3c:71:bf:9d:bd:01, parent bssid: fe:b7:97:36:de:52, parent rssi: -45, free heap: 166248
+System information, channel: 6, layer: 2, self mac: c8:c9:a3:cf:10:c5, parent bssid: 3c:71:bf:9d:bd:01, parent rssi: -26, free heap: 171296
+System information, channel: 6, layer: 2, self mac: 08:d1:f9:29:7a:45, parent bssid: 3c:71:bf:9d:bd:01, parent rssi: -28, free heap: 178892
 ```
 
