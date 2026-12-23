@@ -3,13 +3,7 @@ esp-mesh-lite allows for network configuration without using a WiFi router.
 An official sample is available [here](https://github.com/espressif/esp-mesh-lite/tree/master/examples/no_router).   
 The official sample allows you to build a router-less mesh network, but it does not have the ability to exchange data between nodes.   
 Therefore, we added a function for exchanging data between nodes.   
-```
-+----------+                 +----------+                 +----------+
-|   MESH   |---(broadcast)-->|  MESH    |---(broadcast)-->|   MESH   |
-|   root   |                 |  leaf    |                 |   leaf   |
-|          |<---(to root)----|          |<---(to root)----|          |
-+----------+                 +----------+                 +----------+
-```
+
 
 # Software requirements
 ESP-IDF V5.0 or later.   
@@ -92,19 +86,27 @@ This project defines the following receive callbacks:
 A message of type "json_id_broadcast" indicates that it will be notified to json_broadcast_handler().   
 When json_broadcast_handler() receives data, there is no response.   
 ```
-root node                                            leaf node
+root node                                            child node
 +--------------------------+                         +--------------------------+
 |esp_mesh_lite_send_msg()  |---(json_id_broadcast)-->|json_broadcast_handler()  |
 |                          |                         |                          |
 +--------------------------+                         +--------------------------+
 ```
 
+If a child node has further child nodes, the child node's receive handler must forward the message to them (the further child nodes).   
+```
+root node                                            child node                                           child node
++--------------------------+                         +--------------------------+                         +--------------------------+
+|esp_mesh_lite_send_msg()  |---(json_id_broadcast)-->|json_broadcast_handler()  |---(json_id_broadcast)-->|json_broadcast_handler()  |
+|                          |                         |esp_mesh_lite_send_msg()  |                         |                          |
++--------------------------+                         +--------------------------+                         +--------------------------+
+```
 
 A message of type "json_id_to_root" indicates that it will be notified to json_to_root_handler().   
 When json_to_root_handler() receives data, it responds with "json_id_to_root_ack".   
 A message of type "json_id_to_root_ack" indicates that it will be notified to json_to_root_ack_handler().
 ```
-root node                                            leaf node
+root node                                            child node
 +--------------------------+                         +--------------------------+
 |json_to_root_handler()    |<---(json_id_to_root)----|esp_mesh_lite_send_msg()  |
 |                          |--(json_id_to_root_ack)->|json_to_root_ack_handler()|
