@@ -84,7 +84,7 @@ typedef struct esp_mesh_lite_msg_action {
 
 This project defines the following receive callbacks:   
 A message of type "json_id_broadcast" indicates that it will be notified to `json_broadcast_handler()` within the child node.   
-When json_broadcast_handler() receives data, there is no response.   
+When `json_broadcast_handler()` receives data, there is no response.   
 ```
 root node                                            child node
 +--------------------------+                         +--------------------------+
@@ -111,6 +111,33 @@ root node                                            child node
 |json_to_root_handler()    |<---(json_id_to_root)----|esp_mesh_lite_send_msg()  |
 |                          |--(json_id_to_root_ack)->|json_to_root_ack_handler()|
 +--------------------------+                         +--------------------------+
+```
+
+A message of type "json_id_to_sibling" indicates that it will be notified to `json_to_sibling_handler()` within the sibling node.   
+When `json_to_sibling_handler()` receives data, there is no response.   
+```
+root node                                            child node
++--------------------------+                         +--------------------------+
+|                          |                         |esp_mesh_lite_send_msg()  |
+|                          |                         |                          |
++--------------------------+                         +--------------------------+
+                                                                  |
+                                                                  |
+                                                     +--------------------------+
+                                                     |json_to_sibling_handler() |
+                                                     |                          |
+                                                     +--------------------------+
+```
+
+A message of type "json_id_to_parent" indicates that it will be notified to `json_to_parent_handler()` within the paraent node.   
+When `json_to_parent_handler()` receives data, it responds with "json_id_to_parent_ack".   
+A message of type "json_id_to_parent_ack" indicates that it will be notified to `json_to_parent_ack_handler()` within the child node.   
+```
+root node                                              child node
++--------------------------+                           +----------------------------+
+|json_to_parent_handler()  |<--(json_id_to_parent)-----|esp_mesh_lite_send_msg()    |
+|                          |--(json_id_to_parent_ack)->|json_to_parent_ack_handler()|
++--------------------------+                           +----------------------------+
 ```
 
 
