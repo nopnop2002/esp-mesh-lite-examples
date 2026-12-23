@@ -105,6 +105,7 @@ Root node                                            Child node                 
 A message of type "json_id_to_root" indicates that it will be notified to `json_to_root_handler()` within the root node.   
 When `json_to_root_handler()` receives data, it responds with "json_id_to_root_ack".   
 A message of type "json_id_to_root_ack" indicates that it will be notified to `json_to_root_ack_handler()` within the child node.   
+A grandchild node communicates directly with the root node.   
 ```
 Root node                                            Child node
 +--------------------------+                         +--------------------------+
@@ -138,6 +139,15 @@ Root node                                              Child node
 |json_to_parent_handler()  |<--(json_id_to_parent)-----|esp_mesh_lite_send_msg()    |
 |                          |--(json_id_to_parent_ack)->|json_to_parent_ack_handler()|
 +--------------------------+                           +----------------------------+
+```
+
+A grandchild node communicates only with its parent node.   
+```
+Root node                                              Child node
++--------------------------+                           +----------------------------+                           +----------------------------+
+|                          |                           |json_to_parent_handler()    |<--(json_id_to_parent)-----|esp_mesh_lite_send_msg()    |
+|                          |                           |                            |--(json_id_to_parent_ack)->|json_to_parent_ack_handler()|
++--------------------------+                           +----------------------------+                           +----------------------------+
 ```
 
 
