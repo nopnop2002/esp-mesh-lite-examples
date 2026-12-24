@@ -59,6 +59,7 @@ idf.py flash
 
 # Configuration   
 One device must be configured as the root node and the other devices as leaf nodes.   
+<img width="659" height="486" alt="config-top" src="https://github.com/user-attachments/assets/bc9970d3-c621-4aff-b964-02f85d98fb7e" />
 
 - For Root node useing UART Interface   
 	![Image](https://github.com/user-attachments/assets/bd3db0d5-45df-44b7-9dc4-256427cafb8d)
